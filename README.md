@@ -1,8 +1,14 @@
 # ApiPulse — API Monitoring & Observability Dashboard
 
-ApiPulse is a full-stack API monitoring workspace built with FastAPI, SQLAlchemy, PostgreSQL-compatible persistence, scheduled health checks, and a React/Vite dashboard.
+I built ApiPulse to answer three questions when an API slows down. Which endpoint failed? How long did the requests take? When did service recover?
+
+[Open ApiPulse](https://apipulse-api-monitoring-observability.onrender.com) · [API routes](#api-routes) · [Run locally](#run-locally) · [Tests](#tests)
 
 ## Live demo
+
+Select **Explore sample dashboard** on the sign-in page. Start with **Checkout** and look for the two HTTP 503 responses, then compare the recovery with **Order tracking** and **Product catalog**. Each example has 12 simulated checks. This preview runs in the browser without credentials or live monitoring requests.
+
+Sign in to monitor your own endpoints. The FastAPI service runs scheduled checks while the backend is active.
 
 - **Frontend:** https://apipulse-api-monitoring-observability.onrender.com
 - **Backend API:** https://apipulse-backend-ic6r.onrender.com
@@ -106,7 +112,7 @@ The backend reads SECRET_KEY and DATABASE_URL from the service environment. Keep
 
 The health endpoint reports database_type; verify that it says postgresql before relying on saved records. Local development falls back to SQLite if DATABASE_URL is not configured.
 
-**Free-plan caveats:** Render free web services can sleep while idle, so in-process checks are not guaranteed to run continuously during sleep. The existing free PostgreSQL instance is scheduled to expire on November 19, 2026 unless the resource/plan changes. This is suitable for a portfolio demo, not guaranteed always-on monitoring or long-term data retention.
+**Hosting limits** · The hosted backend can sleep between visits. Scheduled checks pause during sleep. Use the sample dashboard to explore the interface while the service starts. The public demo does not promise continuous monitoring or permanent storage.
 
 Existing demo targets from before account ownership have a nullable owner field. To preserve existing demo data, the first account registered after ownership is enabled adopts unowned legacy targets; later accounts only see their own targets.
 
